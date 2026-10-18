@@ -1,16 +1,21 @@
-.PHONY: install test lint bench clean
+.PHONY: install test lint demo bench clean
 
 install:
 	pip install -e ".[dev]"
 
 test:
-	pytest tests/ -q
+	pytest tests/
 
 lint:
 	ruff check .
 
+# Offline: synthetic traffic through a fake client, then reports.
+demo:
+	python examples/offline_demo.py
+
 bench:
-	@echo "No benchmark in this repo."
+	python benchmarks/overhead.py
 
 clean:
-	rm -rf .pytest_cache **/__pycache__ *.egg-info .ruff_cache
+	rm -rf .pytest_cache .ruff_cache *.egg-info demo_calls.db*
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +
